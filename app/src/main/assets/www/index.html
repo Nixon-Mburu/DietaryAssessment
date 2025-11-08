@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <link rel="stylesheet" type="text/css" href="styles.css">
+    <title>DietaryZ - Dietary Assessment</title>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>DietaryZ</h1>
+            <p class="subtitle">Dietary Assessment Tool</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="form">New Entry</button>
+            <button class="tab-btn" data-tab="entries">View Entries</button>
+        </nav>
+
+        <main>
+            <section id="form-tab" class="tab-content active">
+                <form id="dietaryForm">
+                    <div class="form-group">
+                        <label for="foodName">Food Name *</label>
+                        <input type="text" id="foodName" name="foodName" placeholder="e.g., Apple, Rice, Chicken" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodGroup">Food Group *</label>
+                        <select id="foodGroup" name="foodGroup" required>
+                            <option value="">Select food group</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Fruits">Fruits</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Meat">Meat & Protein</option>
+                            <option value="Bread">Bread & Cereals</option>
+                            <option value="Fats">Fats & Oils</option>
+                            <option value="Sweets">Sweets & Sugars</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dateTime">Date & Time *</label>
+                        <input type="datetime-local" id="dateTime" name="dateTime" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mealType">Meal Type</label>
+                        <select id="mealType" name="mealType">
+                            <option value="">Select meal type</option>
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" placeholder="Optional notes about the food..." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="reporterName">Reporter Name *</label>
+                        <input type="text" id="reporterName" name="reporterName" placeholder="Your name" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Entry</button>
+                </form>
+
+                <div id="successMessage" class="alert alert-success" style="display: none;">
+                    Entry saved successfully!
+                </div>
+            </section>
+
+            <section id="entries-tab" class="tab-content">
+                <div id="entriesList" class="entries-container">
+                    <p class="empty-state">No entries yet. Start by creating a new entry!</p>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 DietaryZ. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script type="text/javascript" src="app.js"></script>
+</body>
+</html>
